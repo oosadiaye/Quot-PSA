@@ -15,14 +15,17 @@ export function CreateSnapshotForm({
   onSubmit,
   isSubmitting = false,
 }: Props) {
-  const [schemaName, setSchemaName] = useState(defaultSchema);
+  const [typedSchema, setTypedSchema] = useState(defaultSchema);
+  // A locked field follows the prop: the tenant's own schema can arrive after the first render.
+  const schemaName = canEditSchema ? typedSchema : defaultSchema;
   const [label, setLabel] = useState('');
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!schemaName.trim()) return;
+    // A tenant admin's schema is not known to the browser; the server takes it from the tenant header.
+    if (canEditSchema && !schemaName.trim()) return;
     onSubmit({
-      schema_name: schemaName.trim(),
+      schema_name: schemaName.trim() || undefined,
       label: label.trim() || undefined,
     });
     setLabel('');
@@ -45,7 +48,7 @@ export function CreateSnapshotForm({
             id="schema-name"
             type="text"
             value={schemaName}
-            onChange={(e) => setSchemaName(e.target.value)}
+            onChange={(e) => setTypedSchema(e.target.value)}
             placeholder="e.g. delta_state"
             className="px-3 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             required
@@ -71,7 +74,7 @@ export function CreateSnapshotForm({
       </div>
       <button
         type="submit"
-        disabled={isSubmitting || !schemaName.trim()}
+        disabled={isSubmitting || (canEditSchema && !schemaName.trim())}
         className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <Camera className="h-4 w-4" />

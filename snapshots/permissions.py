@@ -101,6 +101,12 @@ def is_tenant_admin_of(user, schema_name: str) -> bool:
             _cache.set(cache_key, False, _CACHE_TTL)
             return False
 
+        # Snapshot paths bypass TenantHeaderMiddleware (which 403s a deactivated organisation), so say it here:
+        # nobody, a former admin included, snapshots a soft-deleted tenant.
+        if getattr(tenant, 'is_deleted', False):
+            _cache.set(cache_key, False, _CACHE_TTL)
+            return False
+
         has_utr = UserTenantRole.objects.filter(
             user=user, tenant=tenant, is_active=True,
         ).exists()
@@ -197,6 +203,25 @@ def invalidate_all_access_schemas_cache(user_id: int) -> None:
 # DRF permission classes
 # ---------------------------------------------------------------------------
 
+def requested_schema(request) -> str:
+    """The schema a snapshot request is about: the body's ``schema_name``, else the tenant named by the
+    ``X-Tenant-Domain`` header the app sends on every call.
+
+    The login response withholds schema names (they are internal identifiers), so a tenant admin's browser cannot
+    send one. Resolving the header here is safe: the caller must still pass ``is_tenant_admin_of`` for the result.
+    """
+    named = (request.data or {}).get('schema_name', '')
+    if named:
+        return named
+    domain = (request.headers.get('X-Tenant-Domain') or '').strip().lower()
+    if not domain:
+        return ''
+    from tenants.models import Domain
+    row = Domain.objects.filter(domain=domain).select_related('tenant').first()
+    return row.tenant.schema_name if row else ''
+
+
+
 class CanCreateSnapshot(BasePermission):
     """Permission gate for snapshot creation (POST /api/snapshots/).
 
@@ -224,7 +249,7 @@ class CanCreateSnapshot(BasePermission):
             return True
         if is_platform_superadmin(user):
             return True
-        target_schema = (request.data or {}).get('schema_name', '')
+        target_schema = requested_schema(request)
         if not target_schema:
             return False
         return is_tenant_admin_of(user, target_schema)

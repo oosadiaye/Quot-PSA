@@ -32,7 +32,7 @@ export interface SnapshotJob {
 }
 
 export interface CreateSnapshotPayload {
-  schema_name: string;
+  schema_name?: string;
   label?: string;
 }
 

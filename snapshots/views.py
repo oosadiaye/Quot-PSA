@@ -72,6 +72,17 @@ class SnapshotJobViewSet(viewsets.ModelViewSet):
         allowed = tenant_schemas_with_all_access(user)
         return qs.filter(schema_name__in=allowed)
 
+    def create(self, request, *args, **kwargs):
+        """A tenant admin's browser does not know its schema name; fill it in from the tenant header."""
+        from snapshots.permissions import requested_schema
+        data = request.data.copy() if hasattr(request.data, 'copy') else dict(request.data)
+        if not data.get('schema_name'):
+            data['schema_name'] = requested_schema(request)
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        return Response(serializer.data, status=201)
+
     def perform_create(self, serializer):
         job = serializer.save(triggered_by=self.request.user)
         audit.record_created(self.request.user, job)
