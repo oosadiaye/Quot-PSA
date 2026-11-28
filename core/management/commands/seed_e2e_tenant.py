@@ -152,7 +152,17 @@ class Command(BaseCommand):
         u.is_active = True
         u.save()
         self._ensure_membership(u)
+        self._ensure_all_access(u)
         return u.id
+
+    def _ensure_all_access(self, user) -> None:
+        """Tenant admin rights (snapshots, SoD bypass) come from the canonical All Access role, not from the tenant
+        membership row; without it the snapshot journey is refused."""
+        from core.models import Role, RoleAssignment
+        role = Role.objects.filter(code="all_access", is_active=True).first()
+        if role is None:
+            return
+        RoleAssignment.objects.update_or_create(user=user, role=role, defaults={"is_active": True})
 
     def _ensure_membership(self, user) -> None:
         """The user must belong to the tenant as an admin, or every API call is refused ("You do not have access to this
@@ -220,6 +230,14 @@ class Command(BaseCommand):
                 "is_postable": True,
             },
         )
+        # The budget-import journeys default to these segment codes (budget-code.spec.ts, overridable by E2E_BUDGET_*).
+        FundSegment.objects.get_or_create(code="01200", defaults={"name": "Consolidated Revenue Fund"})
+        FunctionalSegment.objects.get_or_create(code="70100", defaults={"name": "Executive and Legislative Organs"})
+        ProgrammeSegment.objects.get_or_create(code="01010000000000", defaults={"name": "General Administration"})
+        # Codes the budget-import journeys use; an import row is refused when its economic code is not in the chart.
+        for code, name in (("22000000", "Overhead Costs"), ("22100200", "Utilities"), ("22100300", "Materials and Supplies")):
+            Account.objects.get_or_create(
+                code=code, defaults={"name": name, "account_type": "Expense", "is_postable": True})
         return admin_.id, fund.id, func.id, prog.id, geo.id, econ.id
 
     def _ensure_legacy_dimensions(self) -> dict:
