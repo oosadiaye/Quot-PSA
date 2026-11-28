@@ -1,3 +1,4 @@
+import { useIsMobile } from '../../design';
 import { Settings, ChevronRight } from 'lucide-react';
 import Sidebar from '../../components/Sidebar';
 import BackButton from '../../components/BackButton';
@@ -23,6 +24,7 @@ export default function SettingsLayout({
     subtitle,
     maxWidth = '920px',
 }: SettingsLayoutProps) {
+    const isMobile = useIsMobile();
     return (
         <div style={{ display: 'flex' }}>
             <Sidebar />
@@ -33,7 +35,7 @@ export default function SettingsLayout({
             }}>
                 {/* Page Header */}
                 <div style={{
-                    padding: '24px 40px 20px',
+                    padding: isMobile ? '16px 16px 14px' : '24px 40px 20px',
                     borderBottom: '1px solid var(--color-border)',
                     background: 'var(--color-surface)',
                 }}>
@@ -77,7 +79,7 @@ export default function SettingsLayout({
                     </div>
                 </div>
 
-                <div style={{ padding: '32px 40px 48px', maxWidth }}>
+                <div style={{ padding: isMobile ? '20px 16px 40px' : '32px 40px 48px', maxWidth }}>
                     <main>{children}</main>
                 </div>
             </div>

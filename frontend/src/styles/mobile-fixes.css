@@ -1,0 +1,86 @@
+/* ─────────────────────────────────────────────────────────────
+ * Phone and tablet repair layer — Quot PSA
+ *
+ * Found by the responsive audit (e2e/audit/responsive-audit.spec.ts): on a 390px phone 41 of 135 screens had content cut
+ * off at the right edge (the page hides sideways scroll, so it is clipped, not scrollable), and the top bar's buttons,
+ * form controls and small labels were below what a finger or an eye can use. Most of it comes from inline-styled rows
+ * that cannot wrap and grids with a fixed column count, so the repair is by pattern here rather than screen by screen.
+ * Desktop is untouched: every rule sits inside a width or pointer query.
+ * ───────────────────────────────────────────────────────────── */
+
+/* A flex child with `flex: 1` refuses to shrink below its content, which widens the whole page. */
+[style*="flex: 1 1 0%"] { min-width: 0; }
+main .card { min-width: 0; }
+
+@media (max-width: 767px) {
+    /* A title beside its toolbar, a row of cards or buttons: let it wrap instead of running off the screen. Rows meant to
+       scroll sideways (overflow) and columns are left alone. */
+    main div[style*="display: flex"]:not([style*="overflow"]):not([style*="flex-direction: column"]):not([style*="flex-wrap: nowrap"]) {
+        flex-wrap: wrap;
+        row-gap: 12px;
+    }
+    /* Cards that share a row by `flex: 1` drop to their own line when they would be narrower than ~150px. */
+    main div[style*="display: flex"] > .card[style*="flex: 1"],
+    main div[style*="display: flex"] > [style*="flex: 1 1 0%"].card { min-width: min(100%, 150px); }
+
+    /* Statistic grids: `repeat(3, 1fr)` becomes as many ~150px columns as fit (two on a phone). */
+    main div[style*="display: grid"][style*="repeat("]:not([style*="auto-fit"]):not([style*="auto-fill"]) {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)) !important;
+    }
+    /* Form grids with fixed fractions ("1fr 1fr 1fr", "2fr 1fr") become one column. */
+    main div[style*="display: grid"][style*="grid-template-columns"][style*="fr"]:not([style*="repeat("]):not([style*="auto-fit"]):not([style*="auto-fill"]) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    /* A toolbar that refuses to shrink (`flex-shrink: 0`) is held to the screen width and wraps its own buttons. */
+    main div[style*="display: flex"] > div[style*="flex-shrink: 0"] { flex-shrink: 1; max-width: 100%; }
+    /* The field grid directly under a form (journal header, requisition header...) is one column on a phone; the existing
+       `form > div[style*="grid-template-columns"]` rule in responsive.css loses to the inline value. */
+    main form > div[style*="display: grid"] { display: flex !important; flex-direction: column; gap: 1rem; }
+    main form > div[style*="display: grid"] > * { min-width: 0; width: 100%; }
+    /* A select squeezed to a sliver by its neighbours keeps a usable width. */
+    main select { min-width: 96px; }
+}
+
+/* Phones and tablets, and anything touch: controls big enough to hit. */
+@media (max-width: 1023px), (pointer: coarse) {
+    .topnav-apps, .topnav-icon-btn, .topnav-avatar { min-width: 44px; min-height: 44px; }
+    .topnav-link { min-height: 40px; }
+    /* The bell and other bare buttons in the bar's tray. The theme switch's segments are left as designed: bigger ones
+       widen the tray and crowd the menu links out of the bar on a tablet. */
+    .topnav-systray > button:not(.topnav-avatar) { min-width: 44px; min-height: 44px; }
+
+    main button, main .btn, main a.btn, main [role="button"],
+    main select, main input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]) {
+        min-height: 40px;
+    }
+    main th.tt-sortable, main th[role="button"] { height: 40px; }
+
+    /* Nothing meant to be read is smaller than 12px. The `html body` prefix outranks the component sheets that set 10-11px
+       with !important (the ledger grid, the table tools). Tables scroll sideways, so a larger header costs nothing. */
+    html body [style*="font-size: 10px"], html body [style*="font-size: 11px"], html body [style*="font-size: 0.6rem"],
+    html body [style*="font-size: 0.65rem"], html body [style*="font-size: 0.7rem"],
+    html body main th, html body main .badge-glass, html body main .tt-count, html body main th.tt-sortable,
+    html body main .ant-tag, html body main .ant-table-thead > tr > th { font-size: 12px !important; }
+
+    /* The compact ledger grid (styles/ledger-grid.css) sets 11px headers and 10px badges with long :not() selectors; these
+       repeat them, one step more specific, so the touch sizes win. */
+    html body table:not([data-plain-table]):not([data-plain-table] table) thead th { font-size: 12px !important; }
+    html body table:not([data-plain-table]):not([data-plain-table] table) tbody td .badge-glass,
+    html body table:not([data-plain-table]):not([data-plain-table] table) tbody td [class*="badge-"],
+    html body table:not([data-plain-table]):not([data-plain-table] table) tbody td span[style*="border-radius"] {
+        font-size: 12px !important;
+        padding: 3px 8px !important;
+    }
+}
+
+/* Tablets (portrait iPad is 820px): rows and form grids built for a wide desktop wrap or flow instead of running off. */
+@media (min-width: 768px) and (max-width: 1023px) {
+    main div[style*="display: flex"]:not([style*="overflow"]):not([style*="flex-direction: column"]):not([style*="flex-wrap: nowrap"]) {
+        flex-wrap: wrap;
+        row-gap: 12px;
+    }
+    main div[style*="display: flex"] > div[style*="flex-shrink: 0"] { flex-shrink: 1; max-width: 100%; }
+    main div[style*="display: grid"][style*="grid-template-columns"][style*="fr"]:not([style*="auto-fit"]):not([style*="auto-fill"]) {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important;
+    }
+}
