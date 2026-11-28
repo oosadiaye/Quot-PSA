@@ -357,6 +357,10 @@ jobs:
           echo "E2E_APPROPRIATION_ID=$(python -c "import json; print((lambda t: json.loads(t[t.index('{'):]))(open('seed-output.json').read())['appropriation_id'])")" >> "$GITHUB_ENV"
 
       - name: Start Django
+        env:
+          # runserver is threaded: with persistent connections (CONN_MAX_AGE=60) every request thread keeps its own
+          # Postgres connection, and a parallel Playwright run exhausts max_connections ("too many clients already").
+          CONN_MAX_AGE: '0'
         run: nohup python manage.py runserver 0.0.0.0:8000 --noreload > backend.log 2>&1 &
 
       - name: Start Vite
