@@ -303,6 +303,8 @@ jobs:
       USER_THROTTLE_RATE: 20000/hour
       ANON_THROTTLE_RATE: 2000/hour
       LOGIN_THROTTLE_RATE: 120/min
+      # The supplier-login spec resets a password; the production limit is 3/hour and CI retries a failed test twice.
+      PASSWORD_RESET_THROTTLE_RATE: 200/hour
 
     steps:
       - uses: actions/checkout@v4
@@ -386,6 +388,8 @@ jobs:
           # the X-Tenant-Domain header; a Host of the tenant's own domain would 404 on login, a public-schema URL.
           # The seed step exports the id it created; a secret, if set, wins.
           E2E_APPROPRIATION_ID: ${{ secrets.E2E_APPROPRIATION_ID || env.E2E_APPROPRIATION_ID }}
+          # Supplier specs shell out to e2e/fixtures/e2e_support.py; the default is a Windows .venv path the runner lacks.
+          E2E_PYTHON: python
         run: npx playwright test
         working-directory: frontend
 
