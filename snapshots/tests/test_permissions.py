@@ -333,3 +333,22 @@ def test_is_tenant_admin_of_uses_cache(tenant_admin, monkeypatch):
 
     assert first == 1
     assert second == 1, 'Second call should be cached'
+
+
+@pytest.mark.integration
+def test_nobody_is_admin_of_a_soft_deleted_tenant(tenant_admin, monkeypatch):
+    """Snapshot paths skip the middleware that 403s a deactivated organisation, so the resolver must refuse it."""
+    from snapshots.permissions import is_tenant_admin_of, invalidate_snapshot_admin_cache
+    from tenants.models import Client, UserTenantRole
+
+    monkeypatch.setattr(Client.objects, 'get', lambda *a, **k: MagicMock(is_deleted=True))
+    asked = {'role_lookup': False}
+
+    def role_filter(*a, **k):
+        asked['role_lookup'] = True
+        return MagicMock(exists=lambda: True)
+
+    monkeypatch.setattr(UserTenantRole.objects, 'filter', role_filter)
+    invalidate_snapshot_admin_cache(tenant_admin.pk, 'gone_tenant')
+    assert is_tenant_admin_of(tenant_admin, 'gone_tenant') is False
+    assert asked['role_lookup'] is False

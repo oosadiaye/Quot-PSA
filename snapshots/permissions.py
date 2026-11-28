@@ -101,6 +101,12 @@ def is_tenant_admin_of(user, schema_name: str) -> bool:
             _cache.set(cache_key, False, _CACHE_TTL)
             return False
 
+        # Snapshot paths bypass TenantHeaderMiddleware (which 403s a deactivated organisation), so say it here:
+        # nobody, a former admin included, snapshots a soft-deleted tenant.
+        if getattr(tenant, 'is_deleted', False):
+            _cache.set(cache_key, False, _CACHE_TTL)
+            return False
+
         has_utr = UserTenantRole.objects.filter(
             user=user, tenant=tenant, is_active=True,
         ).exists()
