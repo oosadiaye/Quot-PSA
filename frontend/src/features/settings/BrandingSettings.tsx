@@ -162,7 +162,7 @@ function SectionHeader({ icon: Icon, title, color }: {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
             <div style={{
                 width: '32px', height: '32px', borderRadius: '10px',
-                background: `linear-gradient(135deg, ${color}, ${color}dd)`,
+                background: `${color}`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 boxShadow: `0 3px 8px ${color}33`,
             }}>
@@ -257,7 +257,7 @@ export default function BrandingSettings() {
             title="Branding & Company Info"
             breadcrumb="Branding"
             icon={<Building size={22} color="white" />}
-            gradient="linear-gradient(135deg, #f59e0b, #d97706)"
+            gradient="var(--color-primary)"
             gradientShadow="rgba(245, 158, 11, 0.25)"
             subtitle="Organisation name, logo, and contact details that appear on invoices, reports, and documents."
         >
@@ -395,7 +395,7 @@ export default function BrandingSettings() {
                     style={{
                         display: 'inline-flex', alignItems: 'center', gap: '8px',
                         padding: '12px 32px', border: 'none', borderRadius: '12px',
-                        background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+                        background: 'var(--color-primary)',
                         color: 'white', fontSize: '14px', fontWeight: 700,
                         cursor: updateMutation.isPending ? 'not-allowed' : 'pointer',
                         fontFamily: 'inherit', letterSpacing: '0.3px',

@@ -148,7 +148,7 @@ export default function AccountingSettingsPage() {
                 }}>
                     <div style={{
                         width: '48px', height: '48px', borderRadius: '14px',
-                        background: 'linear-gradient(135deg, #7c3aed10, #7c3aed06)',
+                        background: 'var(--color-accent-soft)',
                         border: '1.5px solid #7c3aed20',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         flexShrink: 0,
@@ -188,7 +188,7 @@ export default function AccountingSettingsPage() {
                         <div style={{
                             width: '44px', height: '24px', borderRadius: '12px',
                             background: requireVendorInvoice
-                                ? 'linear-gradient(135deg, #7c3aed, #6d28d9)'
+                                ? 'var(--color-primary)'
                                 : '#cbd5e1',
                             transition: 'background 0.25s', position: 'relative',
                             boxShadow: requireVendorInvoice ? '0 2px 8px rgba(124, 58, 237, 0.3)' : 'none',
@@ -282,7 +282,7 @@ export default function AccountingSettingsPage() {
                 }}>
                     <div style={{
                         width: '48px', height: '48px', borderRadius: '14px',
-                        background: 'linear-gradient(135deg, #f59e0b10, #f59e0b06)',
+                        background: 'var(--color-warning-soft)',
                         border: '1.5px solid #f59e0b20',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         flexShrink: 0,
@@ -323,7 +323,7 @@ export default function AccountingSettingsPage() {
                         <div style={{
                             width: '44px', height: '24px', borderRadius: '12px',
                             background: requirePvBeforePayment
-                                ? 'linear-gradient(135deg, #f59e0b, #d97706)'
+                                ? 'var(--color-primary)'
                                 : '#cbd5e1',
                             transition: 'background 0.25s', position: 'relative',
                             boxShadow: requirePvBeforePayment ? '0 2px 8px rgba(245, 158, 11, 0.3)' : 'none',
@@ -363,7 +363,7 @@ export default function AccountingSettingsPage() {
                 }}>
                     <div style={{
                         width: '48px', height: '48px', borderRadius: '14px',
-                        background: 'linear-gradient(135deg, #ef444410, #ef444406)',
+                        background: 'var(--color-error-soft)',
                         border: '1.5px solid #ef444420',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         flexShrink: 0,
@@ -409,7 +409,7 @@ export default function AccountingSettingsPage() {
                         <div style={{
                             width: '44px', height: '24px', borderRadius: '12px',
                             background: requireWarrantBeforePayment
-                                ? 'linear-gradient(135deg, #ef4444, #dc2626)'
+                                ? 'var(--color-primary)'
                                 : '#cbd5e1',
                             transition: 'background 0.25s', position: 'relative',
                             boxShadow: requireWarrantBeforePayment ? '0 2px 8px rgba(239, 68, 68, 0.3)' : 'none',
@@ -463,7 +463,7 @@ export default function AccountingSettingsPage() {
                         style={{
                             display: 'flex', alignItems: 'center', gap: '8px',
                             padding: '12px 28px', borderRadius: '12px', border: 'none',
-                            background: 'linear-gradient(135deg, #7c3aed, #6d28d9)',
+                            background: 'var(--color-primary)',
                             fontSize: '14px', fontWeight: 700, color: 'white',
                             cursor: saveMutation.isPending ? 'wait' : 'pointer',
                             fontFamily: 'inherit', transition: 'all 0.2s',
