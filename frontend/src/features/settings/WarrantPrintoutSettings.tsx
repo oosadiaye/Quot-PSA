@@ -400,7 +400,7 @@ export default function WarrantPrintoutSettingsPage() {
             breadcrumb="Settings"
             subtitle="Letterhead, signatures, and reference template used when printing AIE / Warrant documents"
             icon={<FileSignature size={20} color="white" />}
-            gradient="linear-gradient(135deg, #1e40af, #312e81)"
+            gradient="var(--color-primary)"
             gradientShadow="rgba(30, 64, 175, 0.25)"
             maxWidth="1080px"
         >
@@ -603,7 +603,7 @@ export default function WarrantPrintoutSettingsPage() {
                             border: 'none',
                             background: updateMutation.isPending
                                 ? '#94a3b8'
-                                : 'linear-gradient(135deg, #1e40af, #312e81)',
+                                : 'var(--color-primary)',
                             color: '#fff', fontWeight: 700, fontSize: 14,
                             cursor: updateMutation.isPending ? 'progress' : 'pointer',
                             boxShadow: '0 4px 12px rgba(30, 64, 175, 0.25)',

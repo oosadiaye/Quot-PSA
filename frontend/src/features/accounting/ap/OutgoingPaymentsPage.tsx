@@ -458,7 +458,7 @@ function PaymentFormModal({
                 style={{ background: 'var(--color-surface)', borderRadius: '16px', padding: '32px', width: 'min(940px, 94vw)', boxShadow: '0 24px 80px rgba(0,0,0,0.22)', maxHeight: '90vh', overflowY: 'auto' }}
             >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-                    <div style={{ width: 40, height: 40, borderRadius: '10px', background: 'linear-gradient(135deg,#f59e0b,#d97706)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div style={{ width: 40, height: 40, borderRadius: '10px', background: 'var(--color-primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <Banknote size={20} color="#fff" />
                     </div>
                     <div>
@@ -601,7 +601,7 @@ function PaymentFormModal({
                     </div>
                     <div style={{ display: 'flex', gap: '10px', marginTop: '24px', justifyContent: 'flex-end' }}>
                         <button type="button" onClick={onClose} style={{ padding: '9px 20px', border: '1.5px solid var(--color-border)', borderRadius: '8px', background: 'var(--color-surface)', cursor: 'pointer', fontSize: '14px' }}>Cancel</button>
-                        <button type="submit" disabled={isLoading} style={{ padding: '9px 20px', border: 'none', borderRadius: '8px', background: 'linear-gradient(135deg,#f59e0b,#d97706)', color: '#fff', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
+                        <button type="submit" disabled={isLoading} style={{ padding: '9px 20px', border: 'none', borderRadius: '8px', background: 'var(--color-primary)', color: '#fff', cursor: 'pointer', fontSize: '14px', fontWeight: 600 }}>
                             {isLoading ? 'Saving…' : 'Save Payment'}
                         </button>
                     </div>
@@ -1096,7 +1096,7 @@ export default function OutgoingPaymentsPage() {
                     <button onClick={() => setShowPaymentForm(true)} style={{
                         display: 'flex', alignItems: 'center', gap: '6px',
                         padding: '9px 18px', border: 'none', borderRadius: '9px',
-                        background: 'linear-gradient(135deg,#f59e0b,#d97706)', color: '#fff',
+                        background: 'var(--color-primary)', color: '#fff',
                         cursor: 'pointer', fontSize: '13px', fontWeight: 600,
                     }}>
                         <Plus size={15} /> New Payment
@@ -1351,7 +1351,7 @@ export default function OutgoingPaymentsPage() {
             {/* SOD banner */}
             <div style={{
                 display: 'flex', alignItems: 'center', gap: '10px',
-                background: 'linear-gradient(135deg,#fff7ed,#fffbeb)',
+                background: 'var(--color-warning-soft)',
                 border: '1px solid #fbbf24', borderRadius: '12px',
                 padding: '12px 18px', marginBottom: '22px',
             }}>

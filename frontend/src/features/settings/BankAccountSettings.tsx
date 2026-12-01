@@ -72,7 +72,7 @@ const btnPrimary: React.CSSProperties = {
     alignItems: 'center',
     gap: '6px',
     padding: '10px 20px',
-    background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+    background: 'var(--color-primary)',
     color: 'white',
     border: 'none',
     borderRadius: '12px',
@@ -215,7 +215,7 @@ export default function BankAccountSettings() {
             title="Bank & Cash Accounts"
             breadcrumb="Bank Accounts"
             icon={<CreditCard size={22} color="white" />}
-            gradient="linear-gradient(135deg, #6366f1, #4f46e5)"
+            gradient="var(--color-primary)"
             gradientShadow="rgba(99, 102, 241, 0.25)"
             subtitle="Manage bank accounts, cash accounts, and petty cash for treasury management."
             maxWidth="1060px"
@@ -401,7 +401,7 @@ export default function BankAccountSettings() {
                             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                                 <div style={{
                                     width: '40px', height: '40px', borderRadius: '12px',
-                                    background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+                                    background: 'var(--color-primary)',
                                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                                     boxShadow: '0 4px 12px rgba(99,102,241,0.3)',
                                 }}>

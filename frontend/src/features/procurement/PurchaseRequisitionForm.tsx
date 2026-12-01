@@ -291,7 +291,7 @@ const PurchaseRequisitionForm = () => {
                         <div className="card" style={{ padding: '2.5rem 2rem' }}>
                             <div style={{
                                 width: 64, height: 64, borderRadius: '50%', margin: '0 auto 1.25rem',
-                                background: 'linear-gradient(135deg, #ecfdf5, #d1fae5)',
+                                background: 'var(--color-success-soft)',
                                 border: '3px solid #a7f3d0',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                             }}>
@@ -308,7 +308,7 @@ const PurchaseRequisitionForm = () => {
                             <div style={{
                                 display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
                                 padding: '0.75rem 1.5rem', borderRadius: '12px',
-                                background: 'linear-gradient(135deg, #4f46e5, #6366f1)',
+                                background: 'var(--color-primary)',
                                 color: '#fff', marginBottom: '1.5rem',
                             }}>
                                 <FileText size={18} />
@@ -642,7 +642,7 @@ const PurchaseRequisitionForm = () => {
                         {/* Summary Card */}
                         <div style={{
                             borderRadius: '12px', padding: '1.75rem',
-                            background: 'linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #7c3aed 100%)',
+                            background: 'var(--color-primary)',
                             color: '#fff',
                         }}>
                             <p style={{ fontSize: 'var(--text-xs)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.35rem', opacity: 0.85 }}>
